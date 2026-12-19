@@ -18,9 +18,9 @@
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.13.0",
     "katex": "^0.19.1",
-    "marked": "^18.4.2"
+    "marked": "^15.0.12"
   },
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   }
 }

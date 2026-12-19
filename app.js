@@ -4,6 +4,8 @@ const content = require('./lib/content');
 
 const app = express();
 
+// Moteur EJS chargé explicitement (indispensable sur Vercel)
+app.engine('ejs', require('ejs').__express);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));

@@ -1,8 +1,0 @@
-{
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "{content,views,lib}/**"
-    }
-  },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
-}
