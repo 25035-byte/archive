@@ -6,6 +6,13 @@
   <title><%= title === 'Archive' ? 'Archive · Spécialité IDS' : title + ' · Archive' %></title>
   <meta name="description" content="Archive : tous les cours de la spécialité IDS — MongoDB, tableau de bord, économétrie, analyse de données.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111827'/><rect x='7' y='8' width='18' height='5' rx='1.5' fill='white'/><rect x='9' y='14' width='14' height='10' rx='1.5' fill='white' opacity='.7'/></svg>">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Archive">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -44,6 +51,10 @@
       <% }) %>
     </nav>
 
+    <a href="/installer" class="install-link <%= path === '/installer' ? 'active' : '' %>" id="installLink">
+      <%- include('icon', { name: 'phone', size: 18 }) %>
+      <span><strong>Installer l'appli</strong><small>Téléphone · hors ligne</small></span>
+    </a>
     <button class="theme-toggle" id="themeToggle" type="button">
       <span class="when-light"><%- include('icon', { name: 'moon', size: 18 }) %> Mode sombre</span>
       <span class="when-dark"><%- include('icon', { name: 'sun', size: 18 }) %> Mode clair</span>

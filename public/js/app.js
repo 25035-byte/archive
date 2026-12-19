@@ -173,5 +173,35 @@
     if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
   });
 
+  // ---------- application installable (PWA) ----------
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add('app-installed');
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    });
+  }
+  var deferredPrompt = null;
+  var installNow = document.getElementById('installNow');
+  var installedPill = document.getElementById('installedPill');
+  if (installedPill && standalone) installedPill.hidden = false;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installNow) installNow.hidden = false;
+  });
+  if (installNow) {
+    installNow.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function () { deferredPrompt = null; installNow.hidden = true; });
+    });
+  }
+  window.addEventListener('appinstalled', function () {
+    document.documentElement.classList.add('app-installed');
+    if (installNow) installNow.hidden = true;
+    if (installedPill) installedPill.hidden = false;
+  });
+
   refreshProgress();
 })();

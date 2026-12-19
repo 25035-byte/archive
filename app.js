@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const content = require('./lib/content');
+const buildServiceWorker = require('./lib/service-worker');
 
 const app = express();
 
@@ -16,6 +17,24 @@ app.use((req, res, next) => {
   res.locals.path = req.path;
   res.locals.q = '';
   next();
+});
+
+// Service worker (application installable + hors connexion)
+app.get('/sw.js', (req, res) => {
+  res.set('Content-Type', 'application/javascript; charset=utf-8');
+  res.set('Cache-Control', 'no-cache');
+  res.set('Service-Worker-Allowed', '/');
+  res.send(buildServiceWorker(content.load()));
+});
+
+// Installer l'application sur téléphone
+app.get('/installer', (req, res) => {
+  res.render('install', { title: "Installer l'application" });
+});
+
+// Page affichée hors connexion
+app.get('/hors-ligne', (req, res) => {
+  res.render('offline', { title: 'Hors connexion' });
 });
 
 // Accueil

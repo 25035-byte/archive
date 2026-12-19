@@ -11,6 +11,15 @@ Application **Node.js (Express + EJS)** qui regroupe tous les cours de la spéci
 
 Fonctionnalités : formules mathématiques (KaTeX), code coloré avec bouton « Copier », sommaire de chaque chapitre, recherche instantanée (touche `/`), quiz corrigés par matière, progression de lecture sauvegardée, mode sombre, affichage mobile.
 
+## Application sur téléphone
+
+Archive est une **application installable (PWA)** : une fois le site en ligne, ouvre-le sur ton téléphone et va sur la page **/installer**.
+
+- **Android (Chrome)** : bouton « Installer maintenant », ou menu ⋮ → « Installer l'application ».
+- **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
+
+L'appli s'ouvre en plein écran avec sa propre icône, et tous les cours et quiz restent disponibles **hors connexion** (service worker généré par `lib/service-worker.js`).
+
 ## Lancer en local
 
 ```bash

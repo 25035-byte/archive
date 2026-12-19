@@ -1,0 +1,51 @@
+<%- include('partials/head') %>
+
+<header class="article-head">
+  <span class="chip">Application mobile</span>
+  <h1>Installer Archive sur ton téléphone</h1>
+  <p class="lead">Une icône sur l'écran d'accueil, l'appli en plein écran, et tous les cours disponibles <strong>même sans connexion</strong>.</p>
+</header>
+
+<div class="install-hero" id="installHero">
+  <img src="/icons/icon-192.png" alt="" width="72" height="72">
+  <div>
+    <strong>Archive · Spécialité IDS</strong>
+    <small>4 matières · cours, formules, quiz · hors ligne</small>
+  </div>
+  <button class="btn btn-dark" id="installNow" type="button" hidden>Installer maintenant</button>
+  <span class="pill installed-pill" id="installedPill" hidden>Déjà installée ✓</span>
+</div>
+
+<div class="install-grid">
+  <div class="install-card">
+    <h3>Android (Chrome)</h3>
+    <ol>
+      <li>Ouvre ce site dans <strong>Chrome</strong>.</li>
+      <li>Appuie sur <strong>Installer maintenant</strong> ci-dessus, ou sur le menu <strong>⋮</strong> en haut à droite.</li>
+      <li>Choisis <strong>Installer l'application</strong> (ou « Ajouter à l'écran d'accueil »).</li>
+      <li>Confirme : l'icône <strong>Archive</strong> apparaît sur ton écran d'accueil.</li>
+    </ol>
+  </div>
+  <div class="install-card">
+    <h3>iPhone (Safari)</h3>
+    <ol>
+      <li>Ouvre ce site dans <strong>Safari</strong>.</li>
+      <li>Appuie sur le bouton <strong>Partager</strong> (le carré avec une flèche vers le haut).</li>
+      <li>Choisis <strong>Sur l'écran d'accueil</strong>.</li>
+      <li>Appuie sur <strong>Ajouter</strong> : l'icône <strong>Archive</strong> apparaît.</li>
+    </ol>
+  </div>
+  <div class="install-card">
+    <h3>Ordinateur (Chrome / Edge)</h3>
+    <ol>
+      <li>Clique sur l'icône <strong>Installer</strong> à droite de la barre d'adresse.</li>
+      <li>Ou utilise le bouton <strong>Installer maintenant</strong> ci-dessus.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="callout callout-astuce" style="margin-top:24px">
+  <p><strong>Hors connexion :</strong> à la première ouverture, l'appli enregistre tous les cours et les quiz sur ton téléphone. Ensuite, tu peux réviser même sans internet. Seule la recherche instantanée a besoin du réseau.</p>
+</div>
+
+<%- include('partials/foot') %>
