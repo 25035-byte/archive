@@ -13,7 +13,7 @@ Fonctionnalités : formules mathématiques (KaTeX), code coloré avec bouton « 
 
 ## Rapport de projet
 
-Le rapport complet (contexte, architecture, contenu, UX/UI, PWA, déploiement, tests) est disponible ici : [docs/rapport-projet-archive.pdf](docs/rapport-projet-archive.pdf).
+Le rapport complet (contexte, architecture, contenu, UX/UI, PWA, déploiement, tests) est disponible ici : [RAPPORT-projet-archive.pdf](RAPPORT-projet-archive.pdf).
 
 Application en ligne : https://archive-silk-six.vercel.app
 
