@@ -11,6 +11,12 @@ Application **Node.js (Express + EJS)** qui regroupe tous les cours de la spéci
 
 Fonctionnalités : formules mathématiques (KaTeX), code coloré avec bouton « Copier », sommaire de chaque chapitre, recherche instantanée (touche `/`), quiz corrigés par matière, progression de lecture sauvegardée, mode sombre, affichage mobile.
 
+## Rapport de projet
+
+Le rapport complet (contexte, architecture, contenu, UX/UI, PWA, déploiement, tests) est disponible ici : [docs/rapport-projet-archive.pdf](docs/rapport-projet-archive.pdf).
+
+Application en ligne : https://archive-silk-six.vercel.app
+
 ## Application sur téléphone
 
 Archive est une **application installable (PWA)** : une fois le site en ligne, ouvre-le sur ton téléphone et va sur la page **/installer**.
