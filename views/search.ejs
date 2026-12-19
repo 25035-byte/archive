@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+
+<header class="article-head">
+  <span class="chip">Recherche</span>
+  <h1><%= q ? 'Résultats pour « ' + q + ' »' : 'Rechercher dans l\'archive' %></h1>
+  <% if (q) { %><p class="lead"><%= results.length %> chapitre<%= results.length > 1 ? 's' : '' %> trouvé<%= results.length > 1 ? 's' : '' %>.</p><% } %>
+</header>
+
+<form class="big-search" action="/recherche" method="get">
+  <%- include('partials/icon', { name: 'search', size: 22 }) %>
+  <input type="search" name="q" value="<%= q %>" placeholder="ex : agrégation, R² ajusté, ACP, KPI…" autofocus>
+  <button class="btn btn-dark" type="submit">Chercher</button>
+</form>
+
+<% if (!q) { %>
+  <div class="tags">
+    <% ['agrégation', 'index', 'KPI', 'MCO', 'R²', 'hétéroscédasticité', 'ACP', 'k-means', 'stationnarité', 'Power BI'].forEach(function (t) { %>
+      <a class="tag" href="/recherche?q=<%= encodeURIComponent(t) %>"><%= t %></a>
+    <% }) %>
+  </div>
+<% } %>
+
+<div class="results">
+  <% results.forEach(function (r) { %>
+    <a class="result" href="/matiere/<%= r.subject.id %>/<%= r.chapter.slug %>" style="--c: <%= r.subject.color %>">
+      <span class="pill"><%= r.subject.title %></span>
+      <strong><%= r.chapter.title %></strong>
+      <p><%= r.snippet %></p>
+    </a>
+  <% }) %>
+  <% if (q && !results.length) { %>
+    <div class="empty">Aucun résultat. Essaie un autre mot (sans faute de frappe) ou un mot plus court.</div>
+  <% } %>
+</div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,56 @@
+[
+  {
+    "question": "Dans Y = β₀ + β₁X + ε, que mesure β₁ ?",
+    "options": ["La valeur moyenne de Y", "La variation de Y quand X augmente d'une unité", "L'erreur du modèle", "Le R²"],
+    "answer": 1,
+    "explanation": "β₁ est la pente : l'effet d'une augmentation d'une unité de X sur Y."
+  },
+  {
+    "question": "Cov(X, Y) = 12 et Var(X) = 4. Que vaut β̂₁ par les MCO ?",
+    "options": ["48", "0,33", "3", "16"],
+    "answer": 2,
+    "explanation": "En régression simple, β̂₁ = Cov(X, Y) / Var(X) = 12 / 4 = 3."
+  },
+  {
+    "question": "Pourquoi utilise-t-on le R² ajusté plutôt que le R² pour comparer des modèles ?",
+    "options": ["Il est toujours plus grand", "Il pénalise l'ajout de variables inutiles", "Il ne dépend pas de n", "Il teste la normalité"],
+    "answer": 1,
+    "explanation": "Le R² augmente toujours quand on ajoute une variable ; le R² ajusté tient compte des degrés de liberté et peut baisser."
+  },
+  {
+    "question": "Une p-value de 0,02 pour un coefficient signifie, au seuil de 5 %…",
+    "options": ["que le coefficient n'est pas significatif", "que le coefficient est significatif", "que le modèle est faux", "que R² = 0,02"],
+    "answer": 1,
+    "explanation": "p-value < 0,05 : on rejette H₀ (β = 0), le coefficient est significativement différent de zéro."
+  },
+  {
+    "question": "Une statistique de Durbin-Watson proche de 0 indique…",
+    "options": ["une absence d'autocorrélation", "une autocorrélation positive", "une autocorrélation négative", "de l'hétéroscédasticité"],
+    "answer": 1,
+    "explanation": "DW ≈ 2(1 − ρ̂) : DW proche de 0 ⇒ ρ̂ proche de 1, donc autocorrélation positive."
+  },
+  {
+    "question": "Quel outil sert à détecter la multicolinéarité ?",
+    "options": ["Le test de White", "Le VIF", "Le test ADF", "Le test de Jarque-Bera"],
+    "answer": 1,
+    "explanation": "VIF = 1 / (1 − Rⱼ²). Un VIF supérieur à 10 signale une multicolinéarité problématique."
+  },
+  {
+    "question": "Une variable région a 4 modalités. Combien d'indicatrices met-on dans un modèle avec constante ?",
+    "options": ["4", "3", "2", "1"],
+    "answer": 1,
+    "explanation": "On met m − 1 = 3 indicatrices, sinon on tombe dans le piège des variables muettes (multicolinéarité parfaite)."
+  },
+  {
+    "question": "Dans le test ADF, l'hypothèse nulle H₀ est…",
+    "options": ["la série est stationnaire", "la série a une racine unitaire", "les résidus sont normaux", "il n'y a pas de tendance"],
+    "answer": 1,
+    "explanation": "H₀ : racine unitaire (non stationnaire). Rejeter H₀ signifie que la série est stationnaire."
+  },
+  {
+    "question": "La PACF se coupe nettement après le retard 2 et l'ACF décroît progressivement. Quel modèle choisir ?",
+    "options": ["MA(2)", "AR(2)", "ARMA(2,2)", "Bruit blanc"],
+    "answer": 1,
+    "explanation": "Pour un AR(p), la PACF s'annule après le retard p et l'ACF décroît progressivement."
+  }
+]

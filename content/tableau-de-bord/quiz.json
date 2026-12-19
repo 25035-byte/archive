@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Quelle est la différence principale entre un tableau de bord et un reporting ?",
+    "options": ["Le tableau de bord sert à piloter, le reporting à rendre compte", "Il n'y en a aucune", "Le reporting contient moins d'indicateurs", "Le tableau de bord est toujours financier"],
+    "answer": 0,
+    "explanation": "Le tableau de bord est un outil d'action pour le responsable ; le reporting sert à rendre compte à la hiérarchie."
+  },
+  {
+    "question": "Que signifie le « T » de SMART ?",
+    "options": ["Technique", "Temporel", "Total", "Transparent"],
+    "answer": 1,
+    "explanation": "Un objectif SMART doit avoir une échéance : il est temporellement défini."
+  },
+  {
+    "question": "Réel = 450, objectif = 500. Quel est le taux de réalisation ?",
+    "options": ["50 %", "111 %", "90 %", "10 %"],
+    "answer": 2,
+    "explanation": "Taux de réalisation = Réel / Objectif × 100 = 450 / 500 × 100 = 90 %."
+  },
+  {
+    "question": "Quel graphique est le plus adapté pour montrer une évolution dans le temps ?",
+    "options": ["Camembert", "Courbe", "Nuage de points", "Jauge"],
+    "answer": 1,
+    "explanation": "La courbe (graphique en ligne) montre clairement les tendances sur une période."
+  },
+  {
+    "question": "Dans un modèle en étoile, que contient la table de faits ?",
+    "options": ["Les noms des clients", "Les mesures numériques et les clés vers les dimensions", "Uniquement les dates", "Les mots de passe"],
+    "answer": 1,
+    "explanation": "La table de faits est au centre : elle stocke les mesures (montant, quantité) et les clés étrangères vers les dimensions."
+  },
+  {
+    "question": "En DAX, quelle fonction modifie le contexte de filtre d'une expression ?",
+    "options": ["SUM", "DIVIDE", "CALCULATE", "RELATED"],
+    "answer": 2,
+    "explanation": "CALCULATE évalue une expression en modifiant les filtres : c'est la fonction centrale du DAX."
+  },
+  {
+    "question": "Quelles sont les 4 perspectives du Balanced Scorecard ?",
+    "options": ["Finance, clients, processus internes, apprentissage", "Ventes, achats, stocks, RH", "Stratégique, tactique, opérationnelle, technique", "Passé, présent, futur, risques"],
+    "answer": 0,
+    "explanation": "Kaplan et Norton proposent les perspectives financière, clients, processus internes et apprentissage/croissance."
+  },
+  {
+    "question": "Quelle méthode française de conception de tableaux de bord compte 10 étapes ?",
+    "options": ["SMART", "GIMSI", "OLAP", "ETL"],
+    "answer": 1,
+    "explanation": "La méthode GIMSI (Alain Fernandez) se déroule en 10 étapes regroupées en 4 phases."
+  }
+]

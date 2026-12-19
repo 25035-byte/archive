@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+
+<div class="reader" style="--c: <%= subject.color %>" data-current="<%= subject.id %>/<%= chapter.slug %>" data-title="<%= chapter.title %>">
+  <article class="article">
+    <a class="crumb" href="/matiere/<%= subject.id %>"><%- include('partials/icon', { name: 'back', size: 16 }) %> <%= subject.title %></a>
+    <header class="article-head">
+      <span class="chip">Chapitre <%= chapter.number %> / <%= subject.chapters.length %></span>
+      <h1><%= chapter.title %></h1>
+      <% if (chapter.summary) { %><p class="lead"><%= chapter.summary %></p><% } %>
+      <div class="article-meta">
+        <span><%- include('partials/icon', { name: 'clock', size: 15 }) %> <%= chapter.minutes %> min de lecture</span>
+      </div>
+    </header>
+
+    <div class="prose">
+      <%- chapter.html %>
+    </div>
+
+    <div class="done-box">
+      <button class="btn btn-color" id="markRead" type="button" data-key="<%= subject.id %>/<%= chapter.slug %>">
+        <%- include('partials/icon', { name: 'check', size: 18 }) %> <span>Marquer comme lu</span>
+      </button>
+    </div>
+
+    <nav class="pager">
+      <% if (prev) { %>
+        <a href="/matiere/<%= subject.id %>/<%= prev.slug %>" class="pager-link"><small>← Précédent</small><strong><%= prev.title %></strong></a>
+      <% } else { %><span></span><% } %>
+      <% if (next) { %>
+        <a href="/matiere/<%= subject.id %>/<%= next.slug %>" class="pager-link right"><small>Suivant →</small><strong><%= next.title %></strong></a>
+      <% } else if (subject.quiz.length) { %>
+        <a href="/matiere/<%= subject.id %>/quiz" class="pager-link right"><small>Fin de la matière →</small><strong>Faire le quiz</strong></a>
+      <% } %>
+    </nav>
+  </article>
+
+  <% if (chapter.toc.length) { %>
+  <aside class="toc">
+    <p>Sur cette page</p>
+    <% chapter.toc.forEach(function (t) { %>
+      <a href="#<%= t.id %>" class="toc-<%= t.depth %>"><%= t.text %></a>
+    <% }) %>
+  </aside>
+  <% } %>
+</div>
+
+<%- include('partials/foot') %>

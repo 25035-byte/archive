@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Quel format MongoDB utilise-t-il pour stocker les documents ?",
+    "options": ["XML", "BSON", "CSV", "YAML"],
+    "answer": 1,
+    "explanation": "MongoDB stocke les documents en BSON (Binary JSON), une version binaire et typée du JSON."
+  },
+  {
+    "question": "Quelle requête renvoie les étudiants dont la moyenne est supérieure ou égale à 10 ?",
+    "options": ["find({ moyenne: { $gt: 10 } })", "find({ moyenne: { $gte: 10 } })", "find({ moyenne: >= 10 })", "find({ $gte: { moyenne: 10 } })"],
+    "answer": 1,
+    "explanation": "$gte signifie « greater than or equal » (≥). $gt est strictement supérieur."
+  },
+  {
+    "question": "Quel opérateur ajoute un élément à un tableau seulement s'il n'y est pas déjà ?",
+    "options": ["$push", "$set", "$addToSet", "$inc"],
+    "answer": 2,
+    "explanation": "$addToSet évite les doublons, alors que $push ajoute toujours l'élément."
+  },
+  {
+    "question": "Dans le pipeline d'agrégation, quelle étape correspond au GROUP BY du SQL ?",
+    "options": ["$match", "$project", "$group", "$unwind"],
+    "answer": 2,
+    "explanation": "$group regroupe les documents selon une clé (_id) et calcule des accumulateurs ($sum, $avg…)."
+  },
+  {
+    "question": "À quoi sert $unwind ?",
+    "options": ["Supprimer un champ", "Créer un document par élément d'un tableau", "Faire une jointure", "Trier les résultats"],
+    "answer": 1,
+    "explanation": "$unwind « déplie » un tableau : un document avec un tableau de n éléments devient n documents."
+  },
+  {
+    "question": "Une relation 1–beaucoup (un produit, des milliers d'avis) se modélise plutôt par…",
+    "options": ["imbrication", "référence", "un index unique", "un champ texte"],
+    "answer": 1,
+    "explanation": "Un tableau qui grandit sans limite risque de dépasser 16 Mo : on référence l'_id du produit dans chaque avis."
+  },
+  {
+    "question": "Dans explain(), quel stage indique que MongoDB a lu toute la collection ?",
+    "options": ["IXSCAN", "FETCH", "COLLSCAN", "SORT"],
+    "answer": 2,
+    "explanation": "COLLSCAN = parcours complet de la collection, signe qu'aucun index n'a été utilisé."
+  },
+  {
+    "question": "Quel est le rôle principal d'un replica set ?",
+    "options": ["Augmenter la capacité d'écriture", "Assurer la haute disponibilité", "Compresser les données", "Créer des index"],
+    "answer": 1,
+    "explanation": "La réplication copie les données sur plusieurs serveurs : si le primaire tombe, un secondaire est élu."
+  }
+]

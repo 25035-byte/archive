@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+
+<div class="quiz-page" style="--c: <%= subject.color %>">
+  <a class="crumb" href="/matiere/<%= subject.id %>"><%- include('partials/icon', { name: 'back', size: 16 }) %> <%= subject.title %></a>
+  <header class="article-head">
+    <span class="chip">Quiz</span>
+    <h1><%= subject.title %></h1>
+    <p class="lead"><%= subject.quiz.length %> questions. Choisis une réponse : la correction s'affiche tout de suite.</p>
+  </header>
+
+  <div class="quiz" id="quiz" data-subject="<%= subject.id %>">
+    <% subject.quiz.forEach(function (q, i) { %>
+      <div class="question" data-answer="<%= q.answer %>">
+        <p class="q-title"><span><%= i + 1 %></span> <%= q.question %></p>
+        <div class="options">
+          <% q.options.forEach(function (o, j) { %>
+            <button type="button" class="option" data-index="<%= j %>"><span class="letter"><%= 'ABCD'[j] %></span><span><%= o %></span></button>
+          <% }) %>
+        </div>
+        <p class="explain" hidden><%= q.explanation %></p>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="score-box" id="scoreBox" hidden>
+    <h2>Ton score : <span id="score"></span></h2>
+    <p id="scoreMsg"></p>
+    <div class="hero-actions">
+      <button class="btn btn-color" type="button" onclick="location.reload()">Recommencer</button>
+      <a class="btn btn-ghost" href="/matiere/<%= subject.id %>">Revoir les cours</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/foot') %>

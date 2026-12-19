@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Spécialité IDS</span>
+    <h1>Tous tes cours,<br>au même endroit.</h1>
+    <p>Une archive claire et rapide pour réviser <strong>MongoDB</strong>, le <strong>tableau de bord</strong>, l'<strong>économétrie</strong> et l'<strong>analyse de données</strong> — avec les formules, les exemples de code et des quiz.</p>
+    <div class="hero-actions">
+      <a class="btn btn-dark" href="#matieres">Commencer <%- include('partials/icon', { name: 'arrow', size: 18 }) %></a>
+      <a class="btn btn-ghost" id="continueBtn" href="#" hidden>Reprendre la lecture</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong><%= subjects.length %></strong><span>matières</span></div>
+    <div class="stat"><strong><%= totalChapters %></strong><span>chapitres</span></div>
+    <div class="stat"><strong><%= totalQuiz %></strong><span>questions de quiz</span></div>
+    <div class="stat"><strong id="globalProgress">0%</strong><span>lu</span></div>
+  </div>
+</section>
+
+<h2 class="section-title" id="matieres">Matières</h2>
+<div class="cards">
+  <% subjects.forEach(function (s) { %>
+    <a class="card subject-card" href="/matiere/<%= s.id %>" style="--c: <%= s.color %>">
+      <div class="card-top">
+        <span class="card-icon"><%- include('partials/icon', { name: s.icon, size: 24 }) %></span>
+        <span class="pill"><%= s.chapters.length %> chapitres</span>
+      </div>
+      <h3><%= s.title %></h3>
+      <p class="tagline"><%= s.tagline %></p>
+      <p class="desc"><%= s.description %></p>
+      <div class="progress" data-progress-bar="<%= s.id %>" data-total="<%= s.chapters.length %>"><span></span></div>
+      <div class="card-foot">
+        <span data-progress-text="<%= s.id %>" data-total="<%= s.chapters.length %>">0 / <%= s.chapters.length %> lus</span>
+        <span class="go">Ouvrir <%- include('partials/icon', { name: 'arrow', size: 16 }) %></span>
+      </div>
+    </a>
+  <% }) %>
+</div>
+
+<h2 class="section-title">Comment ça marche</h2>
+<div class="steps">
+  <div class="step"><span>1</span><h4>Choisis une matière</h4><p>Chaque matière est découpée en chapitres courts, avec un sommaire.</p></div>
+  <div class="step"><span>2</span><h4>Lis et coche</h4><p>Marque un chapitre comme lu : ta progression est gardée sur ton appareil.</p></div>
+  <div class="step"><span>3</span><h4>Teste-toi</h4><p>Un quiz par matière, avec la correction expliquée.</p></div>
+  <div class="step"><span>4</span><h4>Cherche vite</h4><p>Appuie sur <kbd>/</kbd> pour trouver une notion dans toute l'archive.</p></div>
+</div>
+
+<%- include('partials/foot') %>

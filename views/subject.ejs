@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+
+<section class="subject-hero" style="--c: <%= subject.color %>">
+  <a class="crumb" href="/"><%- include('partials/icon', { name: 'back', size: 16 }) %> Toutes les matières</a>
+  <div class="subject-head">
+    <span class="card-icon big"><%- include('partials/icon', { name: subject.icon, size: 32 }) %></span>
+    <div>
+      <h1><%= subject.title %></h1>
+      <p><%= subject.description %></p>
+    </div>
+  </div>
+  <div class="subject-meta">
+    <div class="progress wide" data-progress-bar="<%= subject.id %>" data-total="<%= subject.chapters.length %>"><span></span></div>
+    <span data-progress-text="<%= subject.id %>" data-total="<%= subject.chapters.length %>">0 / <%= subject.chapters.length %> lus</span>
+    <% if (subject.quiz.length) { %>
+      <a class="btn btn-color" href="/matiere/<%= subject.id %>/quiz"><%- include('partials/icon', { name: 'quiz', size: 18 }) %> Faire le quiz (<%= subject.quiz.length %>)</a>
+    <% } %>
+  </div>
+</section>
+
+<ol class="chapter-list" style="--c: <%= subject.color %>">
+  <% subject.chapters.forEach(function (c) { %>
+    <li>
+      <a href="/matiere/<%= subject.id %>/<%= c.slug %>" class="chapter-item" data-chapter="<%= subject.id %>/<%= c.slug %>">
+        <span class="num"><%= String(c.number).padStart(2, '0') %></span>
+        <span class="chapter-body">
+          <strong><%= c.title %></strong>
+          <small><%= c.summary %></small>
+        </span>
+        <span class="chapter-meta"><%- include('partials/icon', { name: 'clock', size: 14 }) %> <%= c.minutes %> min</span>
+        <span class="read-badge"><%- include('partials/icon', { name: 'check', size: 14 }) %></span>
+      </a>
+    </li>
+  <% }) %>
+</ol>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title === 'Archive' ? 'Archive · Spécialité IDS' : title + ' · Archive' %></title>
+  <meta name="description" content="Archive : tous les cours de la spécialité IDS — MongoDB, tableau de bord, économétrie, analyse de données.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111827'/><rect x='7' y='8' width='18' height='5' rx='1.5' fill='white'/><rect x='9' y='14' width='14' height='10' rx='1.5' fill='white' opacity='.7'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    try { if (localStorage.getItem('archive-theme') === 'dark' || (!localStorage.getItem('archive-theme') && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="brand">
+      <span class="brand-mark"><%- include('icon', { name: 'archive', size: 18 }) %></span>
+      <span>
+        <strong>Archive</strong>
+        <small>Spécialité IDS</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a href="/" class="nav-link <%= path === '/' ? 'active' : '' %>">
+        <%- include('icon', { name: 'home' }) %> Accueil
+      </a>
+      <a href="/recherche" class="nav-link <%= path === '/recherche' ? 'active' : '' %>">
+        <%- include('icon', { name: 'search' }) %> Recherche
+      </a>
+
+      <p class="nav-title">Matières</p>
+      <% subjects.forEach(function (s) { const on = path.startsWith('/matiere/' + s.id); %>
+        <a href="/matiere/<%= s.id %>" class="nav-link subject-link <%= on ? 'active' : '' %>" style="--c: <%= s.color %>">
+          <span class="dot"><%- include('icon', { name: s.icon, size: 16 }) %></span>
+          <span class="grow"><%= s.title %></span>
+          <span class="nav-progress" data-progress-subject="<%= s.id %>" data-total="<%= s.chapters.length %>"></span>
+        </a>
+      <% }) %>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" type="button">
+      <span class="when-light"><%- include('icon', { name: 'moon', size: 18 }) %> Mode sombre</span>
+      <span class="when-dark"><%- include('icon', { name: 'sun', size: 18 }) %> Mode clair</span>
+    </button>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu"><%- include('icon', { name: 'menu' }) %></button>
+      <form class="searchbox" action="/recherche" method="get" role="search" autocomplete="off">
+        <%- include('icon', { name: 'search', size: 18 }) %>
+        <input type="search" name="q" id="searchInput" value="<%= q %>" placeholder="Rechercher un cours, une notion, une formule…" aria-label="Rechercher">
+        <kbd>/</kbd>
+        <div class="suggest" id="suggest" hidden></div>
+      </form>
+    </header>
+    <main class="content">

@@ -1,0 +1,26 @@
+{
+  "name": "archive",
+  "version": "1.0.0",
+  "description": "Archive — tous les cours de la spécialité IDS (MongoDB, tableau de bord, économétrie, analyse de données)",
+  "main": "app.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "marked": "^18.4.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

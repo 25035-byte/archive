@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Le niveau de satisfaction (faible, moyen, élevé) est une variable…",
+    "options": ["quantitative continue", "quantitative discrète", "qualitative nominale", "qualitative ordinale"],
+    "answer": 3,
+    "explanation": "Ses modalités ne sont pas des nombres mais elles sont ordonnées : c'est une variable qualitative ordinale."
+  },
+  {
+    "question": "Quel indicateur de position résiste le mieux aux valeurs extrêmes ?",
+    "options": ["La moyenne", "La médiane", "La variance", "L'étendue"],
+    "answer": 1,
+    "explanation": "La médiane dépend du rang des observations et non de leur valeur : elle est robuste aux valeurs aberrantes."
+  },
+  {
+    "question": "Un coefficient de corrélation r = −0,92 signifie…",
+    "options": ["aucune liaison", "une liaison linéaire négative forte", "une liaison linéaire positive forte", "une erreur de calcul"],
+    "answer": 1,
+    "explanation": "r proche de −1 : quand une variable augmente, l'autre diminue de manière presque linéaire."
+  },
+  {
+    "question": "En ACP normée, selon le critère de Kaiser, on garde les axes dont la valeur propre est…",
+    "options": ["supérieure à 0", "supérieure à 1", "inférieure à 1", "supérieure à 50 %"],
+    "answer": 1,
+    "explanation": "Un axe avec λ > 1 résume plus d'information qu'une variable d'origine (dont la variance vaut 1 après réduction)."
+  },
+  {
+    "question": "Sur le cercle des corrélations, deux variables qui forment un angle droit sont…",
+    "options": ["fortement corrélées positivement", "fortement corrélées négativement", "non corrélées", "identiques"],
+    "answer": 2,
+    "explanation": "Un angle de 90° correspond à une corrélation proche de 0 (à condition que les variables soient bien représentées)."
+  },
+  {
+    "question": "Quelle méthode utiliser pour analyser les réponses à un questionnaire de 8 questions qualitatives ?",
+    "options": ["ACP", "AFC", "ACM", "Régression linéaire"],
+    "answer": 2,
+    "explanation": "L'ACM (analyse des correspondances multiples) traite plusieurs variables qualitatives à la fois."
+  },
+  {
+    "question": "Dans la CAH, quel critère d'agrégation minimise l'augmentation de l'inertie intra-classe ?",
+    "options": ["Saut minimum", "Saut maximum", "Ward", "Moyenne"],
+    "answer": 2,
+    "explanation": "Le critère de Ward fusionne à chaque étape les deux classes dont l'union augmente le moins l'inertie intra."
+  },
+  {
+    "question": "Pourquoi centrer-réduire les variables avant un k-means ?",
+    "options": ["Pour accélérer l'algorithme", "Pour que les variables à grande échelle ne dominent pas le calcul des distances", "Pour obtenir plus de classes", "Ce n'est jamais nécessaire"],
+    "answer": 1,
+    "explanation": "Sans standardisation, une variable en milliers (revenu) écraserait une variable en unités (âge) dans la distance euclidienne."
+  }
+]
