@@ -35,6 +35,7 @@
 [data-theme='dark'] [style*='--c'] { --soft: color-mix(in srgb, var(--c) 18%, var(--panel)); }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   margin: 0;
